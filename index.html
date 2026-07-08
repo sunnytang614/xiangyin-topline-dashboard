@@ -3,137 +3,128 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>乡音保护计划｜市场负责人 Topline 看板</title>
+  <title>乡音保护计划｜区域进度看板 Demo</title>
   <style>
     :root {
       --green: #07c160;
-      --green-dark: #087a40;
-      --green-deep: #075f35;
-      --mint: #eefbf5;
-      --mint-2: #f7fcfa;
+      --green-dark: #047a3f;
+      --mint: #effbf5;
+      --bg: #f4f7f5;
+      --card: #fff;
       --ink: #101828;
-      --text: #344054;
       --muted: #667085;
-      --line: #dce8e1;
-      --bg: #f3f7f5;
-      --card: #ffffff;
-      --amber: #f59e0b;
-      --red: #f04438;
-      --shadow: 0 18px 48px rgba(11, 71, 40, .08);
+      --line: #dbe9e1;
+      --soft: #f7fbf9;
+      --blue: #2563eb;
+      --orange: #f59e0b;
+      --red: #dc2626;
+      --red-soft: #fff1f1;
+      --orange-soft: #fff3df;
+      --shadow: 0 16px 42px rgba(11, 71, 40, .08);
     }
 
-    * { box-sizing: border-box; }
-    * { min-width: 0; }
-    html, body { overflow-x: hidden; }
-
+    * { box-sizing: border-box; min-width: 0; }
+    html, body { margin: 0; overflow-x: hidden; }
     body {
       margin: 0;
-      background:
-        radial-gradient(circle at 12% 0%, rgba(7, 193, 96, .13), transparent 28%),
-        linear-gradient(180deg, #effff6 0, var(--bg) 320px, #f8fbf9 100%);
+      background: linear-gradient(180deg, #effff6 0, var(--bg) 280px, #f8fbf9 100%);
       color: var(--ink);
       font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
-      line-height: 1.5;
-      overflow-wrap: break-word;
+      line-height: 1.42;
     }
 
-    .dashboard {
-      width: min(1280px, calc(100vw - 32px));
-      margin: 16px auto;
-      padding: 24px;
+    .page {
+      width: min(1260px, calc(100vw - 28px));
+      margin: 18px auto 28px;
+      overflow: hidden;
     }
 
-    .hero {
+    header {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) auto;
+      grid-template-columns: 1fr auto;
       gap: 18px;
       align-items: start;
-      margin-bottom: 18px;
+      padding: 8px 4px 18px;
     }
 
-    .title-block {
-      min-width: 0;
-    }
-
-    .eyebrow {
-      display: inline-flex;
+    .title-row {
+      display: flex;
       align-items: center;
-      gap: 10px;
-      color: var(--green-dark);
-      font-size: 15px;
-      font-weight: 900;
-      margin-bottom: 8px;
-    }
-
-    .eyebrow::before {
-      content: "";
-      width: 28px;
-      height: 8px;
-      border-radius: 999px;
-      background: var(--green);
+      gap: 12px;
+      flex-wrap: wrap;
     }
 
     h1 {
       margin: 0;
-      font-size: clamp(28px, 4vw, 46px);
-      line-height: 1.12;
+      font-size: clamp(30px, 4vw, 46px);
+      line-height: 1.08;
       letter-spacing: 0;
     }
 
-    .hero-sub {
-      margin-top: 10px;
-      max-width: 820px;
-      color: var(--muted);
-      font-size: 16px;
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      min-height: 30px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid #b9ead0;
+      background: #fff;
+      color: var(--green-dark);
+      font-size: 13px;
+      font-weight: 950;
+      white-space: nowrap;
     }
 
-    .date-box {
-      min-width: 180px;
-      padding: 12px 16px;
-      border-radius: 18px;
-      border: 1px solid #bfe9d2;
-      background: rgba(255,255,255,.86);
+    .sub {
+      margin: 10px 0 0;
+      max-width: 900px;
+      color: var(--muted);
+      font-size: 15px;
+      font-weight: 750;
+      overflow-wrap: anywhere;
+    }
+
+    .date {
       text-align: right;
       color: var(--muted);
       font-size: 13px;
-      box-shadow: 0 10px 28px rgba(11, 71, 40, .06);
+      font-weight: 800;
     }
-
-    .date-box b {
+    .date b {
       display: block;
       color: var(--ink);
       font-size: 20px;
-      margin-top: 2px;
     }
 
-    .summary {
-      display: grid;
-      grid-template-columns: 1.25fr .75fr;
-      gap: 16px;
-      margin-bottom: 16px;
-    }
-
-    .brief, .kpi-wrap, .section, .region-card, .channel-card, .action-card, details {
+    .card {
+      margin-top: 14px;
       background: var(--card);
       border: 1px solid var(--line);
+      border-radius: 24px;
       box-shadow: var(--shadow);
+      overflow: hidden;
     }
 
-    .brief {
-      border-radius: 22px;
-      padding: 18px 20px;
+    .head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      padding: 16px 18px;
+      background: var(--mint);
+      border-bottom: 1px solid var(--line);
     }
 
-    .brief-title {
+    .title {
       display: flex;
       align-items: center;
       gap: 10px;
-      font-size: 20px;
+      margin: 0;
+      font-size: 22px;
       font-weight: 950;
-      margin-bottom: 12px;
+      line-height: 1.2;
     }
-
-    .brief-title::before, .section-title::before {
+    .title::before {
       content: "";
       width: 8px;
       height: 26px;
@@ -142,758 +133,440 @@
       flex: none;
     }
 
-    .brief-grid {
-      display: grid;
-      gap: 10px;
-    }
-
-    .brief-item {
-      display: grid;
-      grid-template-columns: 88px 1fr;
-      gap: 12px;
-      align-items: start;
-      padding: 11px 12px;
-      border-radius: 14px;
-      background: var(--mint-2);
-    }
-
-    .brief-item b {
-      color: var(--green-dark);
-      font-size: 15px;
-      white-space: nowrap;
-    }
-
-    .brief-item span {
-      color: var(--text);
-      font-size: 15px;
-      font-weight: 650;
-    }
-
-    .kpi-wrap {
-      border-radius: 22px;
-      padding: 16px;
-    }
-
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
-    }
-
-    .kpi {
-      min-height: 112px;
-      padding: 14px;
-      border-radius: 16px;
-      background: linear-gradient(180deg, #ffffff 0, #f6fbf8 100%);
-      border: 1px solid #e2eee8;
-    }
-
-    .kpi .label {
-      color: var(--muted);
-      font-size: 13px;
-      font-weight: 800;
-    }
-
-    .kpi .value {
-      margin-top: 8px;
-      font-size: 32px;
-      line-height: 1;
-      font-weight: 950;
-      color: var(--ink);
-    }
-
-    .kpi .unit {
-      margin-left: 4px;
-      font-size: 14px;
-      color: var(--muted);
-      font-weight: 800;
-    }
-
-    .kpi .hint {
-      margin-top: 10px;
+    .note {
       color: var(--muted);
       font-size: 12px;
-      font-weight: 650;
-    }
-
-    .section {
-      border-radius: 24px;
-      overflow: hidden;
-      margin-top: 16px;
-    }
-
-    .section-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 16px 18px;
-      background: var(--mint);
-      border-bottom: 1px solid var(--line);
-    }
-
-    .section-title {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
-      font-size: 23px;
-      font-weight: 950;
-    }
-
-    .section-note {
-      color: var(--muted);
-      font-size: 13px;
-      font-weight: 800;
+      font-weight: 850;
       text-align: right;
     }
 
-    .region-stack {
-      display: grid;
-      gap: 14px;
-      padding: 16px;
-    }
+    .body { padding: 18px; }
 
-    .region-card {
-      border-radius: 18px;
-      padding: 16px;
-      box-shadow: none;
-    }
-
-    .region-top {
-      display: grid;
-      grid-template-columns: 140px 1fr auto;
-      gap: 16px;
-      align-items: center;
-    }
-
-    .region-name {
-      font-size: 26px;
-      font-weight: 950;
-    }
-
-    .status {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 30px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 950;
-      color: #fff;
-      white-space: nowrap;
-    }
-
-    .status.green { background: var(--green); }
-    .status.amber { background: var(--amber); }
-    .status.red { background: var(--red); }
-
-    .progress-wrap {
-      min-width: 0;
-    }
-
-    .progress-line {
-      display: flex;
-      justify-content: space-between;
-      gap: 10px;
-      color: var(--muted);
-      font-size: 13px;
-      font-weight: 800;
-      margin-bottom: 7px;
-    }
-
-    .progress-line b {
-      color: var(--green-dark);
-      font-size: 18px;
-    }
-
-    .bar {
-      position: relative;
-      height: 12px;
-      border-radius: 999px;
-      background: #edf3f0;
-      overflow: hidden;
-    }
-
-    .bar span {
-      position: absolute;
-      inset: 0 auto 0 0;
-      width: var(--w);
-      border-radius: inherit;
-      background: var(--green);
-    }
-
-    .meta-strip {
+    .kpis {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 8px;
-      margin-top: 14px;
+      gap: 12px;
     }
 
-    .meta {
-      border-radius: 13px;
-      background: var(--mint-2);
-      padding: 10px;
+    .kpi {
+      min-height: 118px;
+      padding: 16px;
+      border-radius: 20px;
+      border: 1px solid #e0ebe5;
+      background: linear-gradient(180deg, #fff 0, #f8fbf9 100%);
     }
 
-    .meta b {
-      display: block;
-      font-size: 18px;
-      line-height: 1.1;
+    .kpi .label, .stat span {
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 850;
     }
-
-    .meta span {
-      display: block;
-      margin-top: 4px;
+    .kpi .value {
+      margin-top: 8px;
+      color: var(--ink);
+      font-size: 36px;
+      font-weight: 950;
+      line-height: 1;
+    }
+    .kpi .unit {
+      margin-left: 4px;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 850;
+    }
+    .kpi .hint {
+      margin-top: 10px;
       color: var(--muted);
       font-size: 12px;
       font-weight: 700;
     }
 
-    .cluster-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(260px, .62fr);
-      gap: 14px;
+    .method {
       margin-top: 14px;
-      align-items: stretch;
-    }
-
-    .cluster-table {
-      display: grid;
-      gap: 9px;
-    }
-
-    .cluster-row {
-      display: grid;
-      grid-template-columns: 1fr 64px;
-      gap: 10px;
-      align-items: center;
+      padding: 14px 16px;
+      border-radius: 18px;
+      background: #102018;
+      color: #d8ffe8;
       font-size: 13px;
+      font-weight: 750;
+      overflow-wrap: anywhere;
+    }
+    .method b { color: #fff; }
+
+    .region-list {
+      display: grid;
+      gap: 14px;
     }
 
-    .cluster-name {
-      min-width: 0;
-      color: var(--text);
-      font-weight: 800;
-    }
-
-    .cluster-bar {
-      margin-top: 5px;
-      height: 8px;
-      border-radius: 999px;
-      background: #edf3f0;
+    .region {
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      background: #fff;
       overflow: hidden;
     }
 
-    .cluster-bar span {
-      display: block;
-      width: var(--w);
-      height: 100%;
-      background: var(--green);
-      border-radius: inherit;
+    .region-main {
+      padding: 17px;
+      border-bottom: 1px solid #e8f0eb;
+      background: linear-gradient(180deg, #ffffff 0, #f8fcfa 100%);
     }
 
-    .cluster-hours {
-      text-align: right;
-      font-weight: 950;
-      color: var(--ink);
-    }
-
-    .next-action {
-      padding: 12px 13px;
-      border-radius: 15px;
-      background: #fffaf2;
-      border: 1px solid #f7dfb8;
-      color: var(--text);
-      font-size: 14px;
-      font-weight: 650;
-    }
-
-    .next-action b {
-      display: block;
-      color: #985600;
-      margin-bottom: 5px;
-    }
-
-    .channel-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+    .region-title {
+      display: flex;
+      justify-content: space-between;
       gap: 12px;
-      padding: 16px;
+      align-items: flex-start;
+      margin-bottom: 12px;
     }
-
-    .channel-card {
-      display: grid;
-      grid-template-columns: 42px 1fr auto;
-      gap: 12px;
-      align-items: center;
-      border-radius: 18px;
-      padding: 14px;
-      box-shadow: none;
+    .region-title h3 {
+      margin: 0;
+      font-size: 28px;
+      line-height: 1.1;
     }
-
-    .rank {
-      width: 34px;
-      height: 34px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      border-radius: 11px;
-      background: var(--green);
-      color: #fff;
-      font-weight: 950;
-    }
-
-    .channel-name {
-      font-size: 17px;
-      font-weight: 950;
-      color: var(--ink);
-    }
-
-    .channel-desc {
+    .region-title p {
+      margin: 7px 0 0;
       color: var(--muted);
       font-size: 13px;
-      margin-top: 3px;
-      font-weight: 650;
+      font-weight: 750;
     }
 
-    .channel-num {
+    .completion {
+      min-width: 260px;
       text-align: right;
-      font-size: 24px;
-      font-weight: 950;
-      color: var(--green-dark);
-      white-space: nowrap;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 850;
     }
-
-    .action-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 12px;
-      padding: 16px;
-    }
-
-    .action-card {
-      border-radius: 18px;
-      padding: 15px;
-      box-shadow: none;
-      border-left: 5px solid var(--green);
-    }
-
-    .action-card b {
+    .completion b {
       display: block;
-      font-size: 18px;
-      margin-bottom: 8px;
+      color: var(--ink);
+      font-size: 24px;
+      line-height: 1.1;
     }
 
-    .action-card span {
-      color: var(--text);
-      font-size: 14px;
-      font-weight: 650;
-    }
-
-    details {
-      margin-top: 16px;
-      border-radius: 20px;
+    .bar {
+      display: flex;
+      height: 14px;
+      border-radius: 999px;
+      background: #e9f1ec;
       overflow: hidden;
     }
-
-    summary {
-      cursor: pointer;
-      list-style: none;
-      padding: 16px 18px;
-      background: #ffffff;
-      font-size: 18px;
-      font-weight: 950;
-      color: var(--ink);
+    .bar .fill {
+      display: block;
+      height: 100%;
+      min-width: 4px;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--green), #73dfa5);
     }
-
-    summary::-webkit-details-marker { display: none; }
-
-    summary::after {
-      content: "展开";
-      float: right;
-      color: var(--green-dark);
-      font-size: 13px;
-      font-weight: 900;
-      padding-top: 3px;
+    .bar .fill.zero { min-width: 0; }
+    .bar .existing,
+    .bar .new {
+      display: block;
+      height: 100%;
+      min-width: 5px;
     }
+    .bar .existing { background: var(--blue); }
+    .bar .new { background: var(--green); }
 
-    details[open] summary::after { content: "收起"; }
-
-    .data-body {
+    .region-stats {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px;
-      padding: 0 16px 16px;
-      border-top: 1px solid var(--line);
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 12px;
     }
 
-    .data-box {
-      padding: 14px;
+    .stat {
       border-radius: 16px;
-      background: var(--mint-2);
-      border: 1px solid #e3eee8;
+      background: var(--soft);
+      padding: 12px;
+    }
+    .stat b {
+      display: block;
+      margin-top: 5px;
+      color: var(--ink);
+      font-size: 23px;
+      line-height: 1;
     }
 
-    .data-box h3 {
-      margin: 0 0 10px;
-      font-size: 16px;
-    }
-
-    .field-list {
-      display: grid;
-      gap: 8px;
-      margin: 0;
-      padding: 0;
-      list-style: none;
-      color: var(--text);
-      font-size: 13px;
-      font-weight: 650;
-    }
-
-    .field-list li {
-      padding: 9px 10px;
-      border-radius: 12px;
-      background: #fff;
-      border: 1px solid #e7f0eb;
-    }
-
-    .field-list b {
-      color: var(--green-dark);
-    }
-
-    .watermark {
-      margin-top: 14px;
+    .legend {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 8px;
       color: var(--muted);
       font-size: 12px;
-      text-align: right;
+      font-weight: 800;
+    }
+    .legend i {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      margin-right: 5px;
+      vertical-align: -1px;
+    }
+    .legend .blue { background: var(--blue); }
+    .legend .green { background: var(--green); }
+
+    .cluster-area {
+      padding: 14px 17px 17px;
     }
 
-    @media (max-width: 980px) {
-      .dashboard {
-        width: min(760px, calc(100vw - 24px));
-        padding: 16px 0 22px;
-      }
-
-      .hero, .summary, .cluster-grid, .data-body {
-        grid-template-columns: 1fr;
-      }
-
-      .date-box {
-        text-align: left;
-        width: 100%;
-      }
-
-      .section-head {
-        align-items: flex-start;
-        flex-direction: column;
-      }
-
-      .section-note {
-        text-align: left;
-      }
-
-      .region-top {
-        grid-template-columns: 1fr auto;
-      }
-
-      .progress-wrap {
-        grid-column: 1 / -1;
-      }
-
-      .channel-grid, .action-grid {
-        grid-template-columns: 1fr;
-      }
+    .cluster-caption {
+      margin: 0 0 10px;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 850;
     }
 
-    @media (max-width: 560px) {
-      .dashboard {
-        width: calc(100% - 20px);
-        margin: 8px auto;
-        padding-left: 10px;
-        padding-right: 10px;
-      }
+    table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      table-layout: fixed;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: #fff;
+    }
+    th, td {
+      padding: 12px;
+      border-bottom: 1px solid #e8f0eb;
+      text-align: left;
+      vertical-align: middle;
+      font-size: 14px;
+      word-break: break-word;
+    }
+    th {
+      background: #f4faf7;
+      color: var(--green-dark);
+      font-size: 12px;
+      font-weight: 950;
+    }
+    tr:last-child td { border-bottom: 0; }
+    td strong {
+      display: block;
+      color: var(--ink);
+      font-size: 17px;
+      line-height: 1.2;
+    }
+    .small {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+    }
 
-      .hero-sub {
-        font-size: 14px;
-        max-width: 100%;
+    .progress-cell .row {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 850;
+      margin-bottom: 7px;
+    }
+
+    .risk {
+      margin-top: 12px;
+      border-radius: 16px;
+      padding: 12px;
+      background: var(--red-soft);
+      color: #991b1b;
+      font-size: 13px;
+      font-weight: 800;
+    }
+    .risk.good { background: #ebfff3; color: var(--green-dark); }
+    .risk.mid { background: #fff7ed; color: #9a3412; }
+    .risk b {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 14px;
+    }
+
+    .tag {
+      display: inline-flex;
+      padding: 5px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 900;
+      background: #e9f8ef;
+      color: var(--green-dark);
+    }
+    .tag.warn { background: var(--orange-soft); color: #9a3412; }
+    .tag.danger { background: var(--red-soft); color: #991b1b; }
+
+    @media (max-width: 900px) {
+      .page { width: min(100vw - 34px, 760px); margin-top: 10px; }
+      header { grid-template-columns: 1fr; }
+      .date { text-align: left; }
+      .head { align-items: flex-start; flex-direction: column; }
+      .note { text-align: left; }
+      .kpis, .region-stats { grid-template-columns: 1fr; }
+      .region-title { display: block; }
+      .completion { margin-top: 10px; min-width: 0; text-align: left; }
+      .sub, .note, .method, .region-title p {
+        max-width: calc(100vw - 60px);
+        white-space: normal;
         word-break: break-all;
-      }
-
-      .kpi-grid, .meta-strip {
-        grid-template-columns: 1fr;
-      }
-
-      .brief-item {
-        grid-template-columns: 1fr;
-        gap: 4px;
-        padding: 12px;
-      }
-
-      .section-title {
-        font-size: 20px;
-      }
-
-      .region-card, .brief, .kpi-wrap {
-        border-radius: 18px;
-      }
-
-      .region-top {
-        grid-template-columns: 1fr;
-        gap: 10px;
-      }
-
-      .status {
-        width: fit-content;
-      }
-
-      .cluster-row {
-        grid-template-columns: 1fr 52px;
-      }
-
-      .channel-card {
-        grid-template-columns: 36px 1fr;
-      }
-
-      .channel-num {
-        grid-column: 2;
-        text-align: left;
-        font-size: 20px;
-      }
-
-      .brief, .kpi-wrap, .section, details {
-        width: 100%;
-      }
-
-      .brief-item span,
-      .action-card span,
-      .next-action,
-      .channel-desc,
-      .field-list li {
         overflow-wrap: anywhere;
-        word-break: break-all;
       }
+      .cluster-area { overflow-x: auto; }
+      table { min-width: 780px; table-layout: auto; }
+      h1 { font-size: 30px; }
+      .region-title h3 { font-size: 25px; }
     }
   </style>
 </head>
 <body>
-  <main class="dashboard">
-    <header class="hero">
-      <div class="title-block">
-        <div class="eyebrow">市场负责人 Topline</div>
-        <h1>乡音保护计划看板</h1>
-        <div class="hero-sub">主屏只看：三地进度、语言簇缺口、渠道有效小时。<br>后台字段收在底部。</div>
+  <main class="page">
+    <header>
+      <div>
+        <div class="title-row">
+          <h1>乡音保护计划</h1>
+          <span class="pill">区域进度看板 Demo</span>
+        </div>
+        <p class="sub">顶部看总盘，区域里先看整体完成率和关键小时数；片区明细里先看目标进度条，再看来源结构和风险。</p>
       </div>
-      <div class="date-box">
-        数据口径：示例数据，待接入后台
-        <b>2026.07.03</b>
+      <div class="date">
+        数据日期
+        <b>2026.07.08</b>
       </div>
     </header>
 
-    <section class="summary" aria-label="Topline summary">
-      <div class="brief">
-        <div class="brief-title">今天先看结论</div>
-        <div class="brief-grid">
-          <div class="brief-item"><b>总体</b><span>已收 312 小时；完成率 18%；本周新增 54 小时。</span></div>
-          <div class="brief-item"><b>风险</b><span>湖南颗粒度复杂，先定湘南 / 湘西点位。</span></div>
-          <div class="brief-item"><b>动作</b><span>继续分发小程序，按有效小时比较渠道。</span></div>
-        </div>
+    <section class="card">
+      <div class="head">
+        <h2 class="title">总进度</h2>
+        <div class="note">Demo 数据；正式口径以产品验收后的有效小时为准</div>
       </div>
-
-      <div class="kpi-wrap">
-        <div class="kpi-grid">
+      <div class="body">
+        <div class="kpis">
           <div class="kpi">
-            <div class="label">总有效语料</div>
-            <div class="value">312<span class="unit">小时</span></div>
-            <div class="hint">含腾讯公益 140h + 渠道试点</div>
+            <div class="label">三地已计入有效小时</div>
+            <div class="value">176<span class="unit">小时</span></div>
+            <div class="hint">现有导入 138h + 小程序新增 38h</div>
           </div>
           <div class="kpi">
-            <div class="label">三地试点完成率</div>
-            <div class="value">18<span class="unit">%</span></div>
-            <div class="hint">按 AI 训练簇目标口径</div>
+            <div class="label">目标有效小时</div>
+            <div class="value">22,000<span class="unit">小时</span></div>
+            <div class="hint">四川 3 + 潮汕 3 + 湖南 5，共 11 个语言簇 × 2,000h</div>
           </div>
           <div class="kpi">
-            <div class="label">本周新增</div>
-            <div class="value">54<span class="unit">小时</span></div>
-            <div class="hint">需要继续放量并看质量</div>
+            <div class="label">整体完成率</div>
+            <div class="value">0.8<span class="unit">%</span></div>
+            <div class="hint">176 / 22,000</div>
           </div>
-          <div class="kpi">
-            <div class="label">最需要补采</div>
-            <div class="value">湘南<span class="unit">土话</span></div>
-            <div class="hint">专家点位 + 定向渠道</div>
-          </div>
+        </div>
+        <div class="method">
+          <b>口径：</b>主指标只看“已计入有效小时”。现有可导入语料和小程序新增采集作为来源结构展示；待评估、待清洗、待授权的资料不进入总进度。
         </div>
       </div>
     </section>
 
-    <section class="section">
-      <div class="section-head">
-        <div class="section-title">三地进度与语言簇缺口</div>
-        <div class="section-note">主指标：有效小时 / 目标小时</div>
+    <section class="card">
+      <div class="head">
+        <h2 class="title">按区域看进度</h2>
+        <div class="note">区域先看整体，片区先看 bar</div>
       </div>
+      <div class="body">
+        <div class="region-list">
+          <article class="region">
+            <div class="region-main">
+              <div class="region-title">
+                <div>
+                  <h3>湖南</h3>
+                  <p>5 个语言簇 · 目标 10,000h</p>
+                </div>
+                <div class="completion">
+                  区域完成率
+                  <b>0.7%</b>
+                  72 / 10,000h
+                </div>
+              </div>
+              <div class="bar"><span class="existing" style="width:.6%;"></span><span class="new" style="width:.12%;"></span></div>
+              <div class="legend"><span><i class="blue"></i>现有导入 60h</span><span><i class="green"></i>新增采集 12h</span><span>缺口 9,928h</span></div>
+              <div class="region-stats">
+                <div class="stat"><span>已计入有效小时</span><b>72h</b></div>
+                <div class="stat"><span>待评估空间</span><b>210h</b></div>
+                <div class="stat"><span>现有可直接导入占比</span><b>83%</b></div>
+                <div class="stat"><span>小程序新增采集占比</span><b>17%</b></div>
+              </div>
+            </div>
+            <div class="cluster-area">
+              <p class="cluster-caption">片区进度，先看目标进度条，再看具体小时数</p>
+              <table>
+                <thead><tr><th style="width:30%;">片区进度</th><th style="width:14%;">目标</th><th style="width:18%;">已计入/待评估</th><th style="width:18%;">来源结构</th><th style="width:20%;">风险与策略</th></tr></thead>
+                <tbody>
+                  <tr><td class="progress-cell"><div class="row"><strong>湘语核心片区</strong><span>2.9%</span></div><div class="bar"><span class="fill" style="width:2.9%;"></span></div><span class="small">58 / 2,000h</span></td><td>2,000h</td><td><strong>58h</strong><span class="small">待评估 160h</span></td><td>现有 50h / 新增 8h</td><td><span class="tag warn">广电资源优先验收</span></td></tr>
+                  <tr><td class="progress-cell"><div class="row"><strong>湘南片区</strong><span>0.7%</span></div><div class="bar"><span class="fill" style="width:.7%;"></span></div><span class="small">14 / 2,000h</span></td><td>2,000h</td><td><strong>14h</strong><span class="small">待评估 50h</span></td><td>现有 10h / 新增 4h</td><td><span class="tag danger">两边都弱，需线下组织</span></td></tr>
+                  <tr><td class="progress-cell"><div class="row"><strong>湘西/少数民族语言点</strong><span>0%</span></div><div class="bar"><span class="fill zero" style="width:0;"></span></div><span class="small">0 / 2,000h</span></td><td>2,000h</td><td><strong>0h</strong></td><td>暂无</td><td><span class="tag danger">先确认 Mapping</span></td></tr>
+                  <tr><td class="progress-cell"><div class="row"><strong>湖南语言簇 4</strong><span>0%</span></div><div class="bar"><span class="fill zero" style="width:0;"></span></div><span class="small">0 / 2,000h</span></td><td>2,000h</td><td><strong>0h</strong></td><td>暂无</td><td><span class="tag danger">待命名</span></td></tr>
+                  <tr><td class="progress-cell"><div class="row"><strong>湖南语言簇 5</strong><span>0%</span></div><div class="bar"><span class="fill zero" style="width:0;"></span></div><span class="small">0 / 2,000h</span></td><td>2,000h</td><td><strong>0h</strong></td><td>暂无</td><td><span class="tag danger">待命名</span></td></tr>
+                </tbody>
+              </table>
+              <div class="risk mid"><b>区域判断</b>现有资源多，但小程序新增弱；优先让广电/老年大学/社区把线下采集带起来。</div>
+            </div>
+          </article>
 
-      <div class="region-stack">
-        <article class="region-card">
-          <div class="region-top">
-            <div class="region-name">四川</div>
-            <div class="progress-wrap">
-              <div class="progress-line"><span>124h / 400h</span><b>31%</b></div>
-              <div class="bar" style="--w:31%"><span></span></div>
-            </div>
-            <span class="status green">可放量</span>
-          </div>
-          <div class="meta-strip">
-            <div class="meta"><b>124h</b><span>有效小时</span></div>
-            <div class="meta"><b>4</b><span>有效渠道</span></div>
-            <div class="meta"><b>SC-B</b><span>重点补采</span></div>
-          </div>
-          <div class="cluster-grid">
-            <div class="cluster-table">
-              <div class="cluster-row">
-                <div><div class="cluster-name">SC-A 通用四川话核心簇</div><div class="cluster-bar" style="--w:42%"><span></span></div></div>
-                <div class="cluster-hours">92h</div>
+          <article class="region">
+            <div class="region-main">
+              <div class="region-title">
+                <div><h3>潮汕</h3><p>3 个语言簇 · 目标 6,000h</p></div>
+                <div class="completion">区域完成率<b>1.1%</b>68 / 6,000h</div>
               </div>
-              <div class="cluster-row">
-                <div><div class="cluster-name">SC-B 西蜀入声差异簇</div><div class="cluster-bar" style="--w:16%"><span></span></div></div>
-                <div class="cluster-hours">32h</div>
+              <div class="bar"><span class="existing" style="width:.87%;"></span><span class="new" style="width:.27%;"></span></div>
+              <div class="legend"><span><i class="blue"></i>现有导入 52h</span><span><i class="green"></i>新增采集 16h</span><span>缺口 5,932h</span></div>
+              <div class="region-stats">
+                <div class="stat"><span>已计入有效小时</span><b>68h</b></div>
+                <div class="stat"><span>待评估空间</span><b>180h</b></div>
+                <div class="stat"><span>现有可直接导入占比</span><b>76%</b></div>
+                <div class="stat"><span>小程序新增采集占比</span><b>24%</b></div>
               </div>
             </div>
-            <div class="next-action"><b>下一步</b>补乐山、宜宾、自贡、雅安，避免只收成都和川北。</div>
-          </div>
-        </article>
+            <div class="cluster-area">
+              <p class="cluster-caption">片区进度，先看目标进度条，再看具体小时数</p>
+              <table>
+                <thead><tr><th style="width:30%;">片区进度</th><th style="width:14%;">目标</th><th style="width:18%;">已计入/待评估</th><th style="width:18%;">来源结构</th><th style="width:20%;">风险与策略</th></tr></thead>
+                <tbody>
+                  <tr><td class="progress-cell"><div class="row"><strong>潮州片</strong><span>2.1%</span></div><div class="bar"><span class="fill" style="width:2.1%;"></span></div><span class="small">42 / 2,000h</span></td><td>2,000h</td><td><strong>42h</strong><span class="small">待评估 120h</span></td><td>现有 32h / 新增 10h</td><td><span class="tag">优先起量</span></td></tr>
+                  <tr><td class="progress-cell"><div class="row"><strong>汕头片</strong><span>1.3%</span></div><div class="bar"><span class="fill" style="width:1.3%;"></span></div><span class="small">26 / 2,000h</span></td><td>2,000h</td><td><strong>26h</strong><span class="small">待评估 60h</span></td><td>现有 20h / 新增 6h</td><td><span class="tag warn">需要补量</span></td></tr>
+                  <tr><td class="progress-cell"><div class="row"><strong>揭阳片</strong><span>0%</span></div><div class="bar"><span class="fill zero" style="width:0;"></span></div><span class="small">0 / 2,000h</span></td><td>2,000h</td><td><strong>0h</strong></td><td>暂无</td><td><span class="tag danger">待补口径</span></td></tr>
+                </tbody>
+              </table>
+              <div class="risk good"><b>区域判断</b>试点成熟度相对更高，新增占比最好；优先用地方号、同乡社群和地推扩量。</div>
+            </div>
+          </article>
 
-        <article class="region-card">
-          <div class="region-top">
-            <div class="region-name">湖南</div>
-            <div class="progress-wrap">
-              <div class="progress-line"><span>66h / 600h</span><b>11%</b></div>
-              <div class="bar" style="--w:11%"><span></span></div>
-            </div>
-            <span class="status red">高风险</span>
-          </div>
-          <div class="meta-strip">
-            <div class="meta"><b>66h</b><span>有效小时</span></div>
-            <div class="meta"><b>3</b><span>有效渠道</span></div>
-            <div class="meta"><b>HN-C</b><span>重点补采</span></div>
-          </div>
-          <div class="cluster-grid">
-            <div class="cluster-table">
-              <div class="cluster-row">
-                <div><div class="cluster-name">HN-A 湘语主训练簇</div><div class="cluster-bar" style="--w:18%"><span></span></div></div>
-                <div class="cluster-hours">42h</div>
+          <article class="region">
+            <div class="region-main">
+              <div class="region-title">
+                <div><h3>四川</h3><p>3 个语言簇 · 目标 6,000h</p></div>
+                <div class="completion">区域完成率<b>0.6%</b>36 / 6,000h</div>
               </div>
-              <div class="cluster-row">
-                <div><div class="cluster-name">HN-B 湖南西南官话训练簇</div><div class="cluster-bar" style="--w:10%"><span></span></div></div>
-                <div class="cluster-hours">18h</div>
-              </div>
-              <div class="cluster-row">
-                <div><div class="cluster-name">HN-C 湘南土话高风险簇</div><div class="cluster-bar" style="--w:4%"><span></span></div></div>
-                <div class="cluster-hours">6h</div>
+              <div class="bar"><span class="existing" style="width:.43%;"></span><span class="new" style="width:.17%;"></span></div>
+              <div class="legend"><span><i class="blue"></i>现有导入 26h</span><span><i class="green"></i>新增采集 10h</span><span>缺口 5,964h</span></div>
+              <div class="region-stats">
+                <div class="stat"><span>已计入有效小时</span><b>36h</b></div>
+                <div class="stat"><span>待评估空间</span><b>30h</b></div>
+                <div class="stat"><span>现有可直接导入占比</span><b>72%</b></div>
+                <div class="stat"><span>小程序新增采集占比</span><b>28%</b></div>
               </div>
             </div>
-            <div class="next-action"><b>下一步</b>先让专家圈定湘南/湘西点位，再按县市定向分发。</div>
-          </div>
-        </article>
-
-        <article class="region-card">
-          <div class="region-top">
-            <div class="region-name">潮汕</div>
-            <div class="progress-wrap">
-              <div class="progress-line"><span>60h / 300h</span><b>20%</b></div>
-              <div class="bar" style="--w:20%"><span></span></div>
+            <div class="cluster-area">
+              <p class="cluster-caption">片区进度，先看目标进度条，再看具体小时数</p>
+              <table>
+                <thead><tr><th style="width:30%;">片区进度</th><th style="width:14%;">目标</th><th style="width:18%;">已计入/待评估</th><th style="width:18%;">来源结构</th><th style="width:20%;">风险与策略</th></tr></thead>
+                <tbody>
+                  <tr><td class="progress-cell"><div class="row"><strong>川渝官话核心片区</strong><span>1.8%</span></div><div class="bar"><span class="fill" style="width:1.8%;"></span></div><span class="small">36 / 2,000h</span></td><td>2,000h</td><td><strong>36h</strong><span class="small">待评估 30h</span></td><td>现有 26h / 新增 10h</td><td><span class="tag warn">先跑渠道效率</span></td></tr>
+                  <tr><td class="progress-cell"><div class="row"><strong>岷江片区</strong><span>0%</span></div><div class="bar"><span class="fill zero" style="width:0;"></span></div><span class="small">0 / 2,000h</span></td><td>2,000h</td><td><strong>0h</strong></td><td>暂无</td><td><span class="tag danger">待定义</span></td></tr>
+                  <tr><td class="progress-cell"><div class="row"><strong>四川语言簇 3</strong><span>0%</span></div><div class="bar"><span class="fill zero" style="width:0;"></span></div><span class="small">0 / 2,000h</span></td><td>2,000h</td><td><strong>0h</strong></td><td>暂无</td><td><span class="tag danger">待命名</span></td></tr>
+                </tbody>
+              </table>
+              <div class="risk"><b>区域判断</b>总量和待评估空间都低；需要尽快用社群、地推、地方媒体验证能否稳定新增。</div>
             </div>
-            <span class="status amber">待验证</span>
-          </div>
-          <div class="meta-strip">
-            <div class="meta"><b>60h</b><span>有效小时</span></div>
-            <div class="meta"><b>2</b><span>有效渠道</span></div>
-            <div class="meta"><b>CS-B</b><span>边界样本</span></div>
-          </div>
-          <div class="cluster-grid">
-            <div class="cluster-table">
-              <div class="cluster-row">
-                <div><div class="cluster-name">CS-A 潮汕话统一训练簇</div><div class="cluster-bar" style="--w:24%"><span></span></div></div>
-                <div class="cluster-hours">56h</div>
-              </div>
-              <div class="cluster-row">
-                <div><div class="cluster-name">CS-B 边界/非潮汕语言池</div><div class="cluster-bar" style="--w:5%"><span></span></div></div>
-                <div class="cluster-hours">4h</div>
-              </div>
-            </div>
-            <div class="next-action"><b>下一步</b>补潮阳、普宁、惠来，避免只收潮州/汕头核心口音。</div>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="section-head">
-        <div class="section-title">渠道贡献</div>
-        <div class="section-note">看有效小时，不看曝光；后续按渠道码/链接拆分</div>
-      </div>
-      <div class="channel-grid">
-        <div class="channel-card">
-          <span class="rank">1</span>
-          <div><div class="channel-name">地方媒体矩阵</div><div class="channel-desc">四川观察 / 潮汕本地号 / 湖南本地号</div></div>
-          <div class="channel-num">86h</div>
-        </div>
-        <div class="channel-card">
-          <span class="rank">2</span>
-          <div><div class="channel-name">腾讯公益 / 存量入口</div><div class="channel-desc">公益语料导入 + 内部协同</div></div>
-          <div class="channel-num">72h</div>
-        </div>
-        <div class="channel-card">
-          <span class="rank">3</span>
-          <div><div class="channel-name">高校 / 语言组织</div><div class="channel-desc">语言保护中心、实验室、社团</div></div>
-          <div class="channel-num">48h</div>
-        </div>
-        <div class="channel-card">
-          <span class="rank">4</span>
-          <div><div class="channel-name">社群 / 地推</div><div class="channel-desc">社区、菜市场、同乡群</div></div>
-          <div class="channel-num">32h</div>
+          </article>
         </div>
       </div>
     </section>
-
-    <section class="section">
-      <div class="section-head">
-        <div class="section-title">本周市场动作</div>
-        <div class="section-note">把看板变成拍板依据</div>
-      </div>
-      <div class="action-grid">
-        <div class="action-card"><b>湖南先定点</b><span>请语言专家先给湘南土话、湘西片区的县市清单，市场按清单找协会、学校、社群和地推点。</span></div>
-        <div class="action-card"><b>四川继续放量</b><span>地方媒体和社群可以继续跑，但每周看 SC-B 是否增长，不只追总小时。</span></div>
-        <div class="action-card"><b>潮汕看覆盖</b><span>确认潮阳、普宁、惠来是否有量；若没有，补当地号、同乡会和高校资源。</span></div>
-      </div>
-    </section>
-
-    <details>
-      <summary>数据接入与后台字段（给产品 / 数据团队，不进入老板主屏）</summary>
-      <div class="data-body">
-        <div class="data-box">
-          <h3>MVP 同步方式</h3>
-          <ul class="field-list">
-            <li><b>T+1 表格同步：</b>前期不必实时 API，产品/数据团队每日导出 CSV 或 Excel，替换看板数据源。</li>
-            <li><b>渠道归因：</b>每个渠道独立 channel_id / 链接 / 二维码，转发尽量保留来源；不能保留时用入口码兜底。</li>
-            <li><b>主口径：</b>市场只看 effective_hours、目标完成率、语言簇缺口和渠道有效小时。</li>
-          </ul>
-        </div>
-        <div class="data-box">
-          <h3>最小字段清单</h3>
-          <ul class="field-list">
-            <li><b>date：</b>日报/周报趋势。</li>
-            <li><b>region：</b>用户选择省/市/区县。</li>
-            <li><b>ai_cluster_id：</b>后台按 Mapping 映射训练簇。</li>
-            <li><b>channel_id：</b>渠道码/链接来源。</li>
-            <li><b>submitted_hours / effective_hours：</b>提交小时与验收有效小时。</li>
-            <li><b>quality_status：</b>pending / pass / reject，用于看积压和有效率。</li>
-          </ul>
-        </div>
-      </div>
-    </details>
-
-    <div class="watermark">Topline Dashboard v0.2 · 示例数据仅用于页面结构，接入小程序后台/语料验收表后自动替换</div>
   </main>
 </body>
 </html>
